@@ -187,7 +187,7 @@ nav {
     position: relative;
     display: grid;
     place-items: center;
-
+    flex: 0 0 auto; /*para la cesta*/
     width: 2.5rem;
     height: 2.5rem;
     background: rgba(255,255,255 , .5);
@@ -227,5 +227,26 @@ nav {
 }
 
 .menu-on {
+    width: max(600px , 50%);
 
+    .menu-on-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        list-style: none;
+
+        & li {
+            color: white;
+            animation: from-white-to-black linear forwards;
+            animation-timeline: view();
+            animation-range-start: 100vh;
+            animation-range-end: 200vh;
+
+            & a {
+                text-decoration: none;
+                text-transform: uppercase;
+            }
+
+        }
+    }
 }
