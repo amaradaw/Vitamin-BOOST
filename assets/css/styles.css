@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&display=swap');
+/*------------------------------------------
+    TOKENS
+--------------------------------------------*/
+:root {
+    --orange-gradient: #ff720d;
+    --orange-dark: #8a2e00;
+    --yellow-gradient: #fac70f;
+    --color-blue: #76bdde;
+    --radius : 10px;
+    
+    /*---- Degradados de los cards de sabores ----*/
+    --flavor-berry: linear-gradient(145deg, #a3144d 0% , #5e081e 100%);
+    --flavor-cherry:linear-gradient(145deg, #d80e1b 0% , #79130c 100%);
+    --flavor-mango:linear-gradient(145deg, #ff8d0a 0% , #e6a100 100%);
+
+}
+
+/*------------------------------------------
+    reset
+--------------------------------------------*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem; /* deja hueco al principio de cada seccion */
+
+}
+
+body{
+    font-family: "Manrope", sans-serif;
+    color: black;
+    background-color: white;
+    line-height: 1.55;
+    /* Evitar que la pagina se desplace por debajo cuando el menu hamburguesa esta desplegado */
+
+    &.menu-open{
+        overflow: hidden;
+    }
+}
+
+/*------------------------------------------
+    regular styles
+--------------------------------------------*/
+
+h1, h2{
+    font-family: "Fraunces", sans-serif;
+    letter-spacing: .12rem;
+    line-height: 1.1;
+}
+
+h1{
+    font-size: clamp(2rem, 1rem + 3.333vw, 5rem);
+    text-align: center;
+}
+
+h2{
+    font-size: clamp(1.8rem, 1.4rem + 1.333vw, 3rem);
+}
+
+.eyebrow {
+
+    --border-color: rgba(255, 255, 255, .15);
+    --backcolor: rgba(255, 255, 255, .4);
+
+    /* centramos verticalmente el punto con el texto */
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: .4rem .8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--backcolor);
+    color: white;
+    text-transform: uppercase;
+    font-size: .62rem;
+    letter-spacing: .12rem;
+    font-weight: 600;
+    &::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        flex: 0 0 auto; /*al ser un item fexible hay que obligar a que no se encoja */
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+}
+
+.eyebrow-dark{
+    --border-color: rgba(255, 115, 15, .9);
+    --backcolor: rgba(255, 155, 15, .3);
+    color: var(--orange-gradient);
+}
+
+p {
+    width: 46ch;
+    text-wrap: pretty;
+}
+
+
+/*------------------------------------------
+    barra de progreso
+--------------------------------------------*/
+
+#progress {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--orange-gradient);
+
+    animation: progress-bar linear forwards;
+    animation-timeline: scroll();
+}
+
+@keyframes progress-bar{
+    from{width: 0%}
+    to{width: 100%}
+}
+
+/*------------------------------------------
+    header
+--------------------------------------------*/
+
+header {
+    position: sticky;
+    background-color: rgba(255 , 255 , 255 , .4);
+    box-shadow: 0 12px 30px rgba(0,0,0, .2);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 999;
+    backdrop-filter: blur(12px) saturate(130%);
+    animation: stickyNav linear forwards;
+    animation-timeline: view(); /* usa un trozo*/
+    animation-range-start: 100vh; /*donde empeiza el trozo*/
+    animation-range-end: 200vh; /*donde acaba el trozo*/
+}
+
+@keyframes stickyNav {
+    to {
+        top: 1rem;
+        width: 95%;
+        border-top-left-radius: var(--radius); /*redondea las esquinas*/
+         border-top-right-radius: var(--radius); /*redondea las esquinas*/
+        left : 2.5%;
+        backdrop-filter: blur(18px) saturate(150%);
+        background-color: rgba(240 , 240 , 240 , .7);
+    }
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.logo {
+    flex: 4;
+    background-image: url(../img/boostLogo.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left center;
+    height: 40px;
+    filter: drop-shadow(1px , 1px , 2px rgba(0 , 0 , 0 , .2));
+}
+
+.main-nav {
+    flex : 6;
+    display: flex;
+    justify-content: flex-end; /* se pone a la derecha*/
+    align-items: center;
+    padding-right: 2rem;
+}
+
+.cart-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+    background: rgba(255,255,255 , .5);
+    border-radius: 50%;
+    border: 1px solid rgba(255 , 115 , 15 , .3);
+    color: var(--orange-gradient);
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-right: 2rem;
+    transition: transform .3s ease, background .3s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+        background: white;
+        transform: translateY(-2px);
+    }
+
+    & .cart-count {
+        position: absolute;
+        width: 1.15rem;
+        height: 1.15rem;
+        background: var(--orange-gradient);
+        border-radius: 50%;
+        top : -.3rem;
+        right : -0.3rem;
+        color: white;
+        font-size: .75rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+}
+
+.collapse {
+
+}
+
+.menu-on {
+
+}

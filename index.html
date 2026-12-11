@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boost Vitamins: naturally sourced smoothies, proteins and vitamins. Fruit and plants for daily energy, hydration and wellbeing.">
+    <title>Boost Vitamins</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/collapse.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+   <!-- Sticky header que cambia con el scroll de la pagina. El movimiento se controla solo con css -->
+    <header>
+        <nav aria-label="Main navigation">
+            <div class="logo" aria-label="Boost Vitamins"></div>
+            <div class="main-nav">
+                <button class="cart-button" type="button" aria-label="Open cart, 0 items" aria-expanded="false" aria-controls="cart-panel">
+                    <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+                    <span class="cart-count" aria-hidden="true">0</span>
+                </button>
+                <div class="collapse">
+                     
+                    <button class="nav-bar" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+                <div class="menu-on" id="main-menu">
+                    
+                    <ul class="menu-on-nav">
+                        <li><a href="#inicio"><span>Home</span></a></li>
+                        <li><a href="#nosotros"><span>About</span></a></li>
+                        <li><a href="#beneficios"><span>Be·Healthy</span></a></li>
+                        <li><a href="#comprar"><span>Shop</span></a></li>
+                        <li><a href="#contacto"><span>Contact</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Barra de progreso: aumenta su ancho con el scroll -->
+        <div id="progress" aria-hidden="true"></div>
+    </header>
+
+     
+    <div class="cart-backdrop" hidden></div>
+    <aside class="cart-panel" id="cart-panel" aria-label="Your basket" aria-hidden="true" inert>
+        <div class="cart-panel__head">
+            <h2>Your basket</h2>
+            <button class="cart-panel__close" type="button" aria-label="Close cart">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <p class="cart-panel__empty">Nothing here yet. Pick a Boost in the shop.</p>
+        <ul class="cart-panel__items"></ul>
+        <div class="cart-panel__foot">
+            <p class="cart-panel__total">Total <strong>€0.00</strong></p>
+            <a class="btn btn-primary" href="#contacto">Checkout
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </aside>
+
+    
+    <main id="inicio">
+        <div class="main-1">
+              
+            <article class="legend">
+                <svg role="img" aria-label="Because been sick sucks" viewBox="0 0 920 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="8" y="150" textLength="880" lengthAdjust="spacing">Because been</text>
+                    <text x="8" y="310" textLength="620" lengthAdjust="spacing">sick sucks !</text>
+                </svg>
+
+                 
+                <div class="hero-copy">
+                    <p class="eyebrow">Boost Vitamins · Daily wellbeing</p>
+                    <h2 class="hero-title">Your daily energy, made simple.</h2>
+                    <p class="lead">Naturally sourced smoothies, proteins and vitamins.
+                        Made with fruit and plant extracts, they mix in minutes
+                        and fit your routine.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#comprar">Explore the range
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="btn btn-ghost" href="#nosotros">How it's made</a>
+                    </div>
+                    <ul class="hero-facts" aria-label="Boost benefits">
+                        <li><i class="fa-solid fa-leaf" aria-hidden="true"></i> Naturally sourced</li>
+                        <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Daily energy</li>
+                        <li><i class="fa-solid fa-heartbeat" aria-hidden="true"></i> Supports your routine</li>
+                    </ul>
+                </div>
+            </article>
+
+             
+            <div class="bottle-stage" role="img" tabindex="0" aria-label="Boost Vitamins bottle" aria-describedby="bottle-tip">
+                <div class="bottle-float">
+                    <div class="bottle"></div>
+                </div>
+                <div class="bottle-tip" id="bottle-tip" role="tooltip">
+                    <p class="bottle-tip-kicker">Daily immunity</p>
+                    <p class="bottle-tip-title">Boost Immunity Vitamin</p>
+                    <p class="bottle-tip-copy">Orange flavour</p>
+                    <p class="bottle-tip-meta">60 gummies · 1 a day · 2 months treatment</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="main-2" id="bienestar">
+            <div class="main-2-txt txt-center">
+                <p class="eyebrow">Naturally sourced ingredients</p>
+                <h2>Fruit, energy and wellbeing in every glass</h2>
+                <p class="lead">An easy way to add essential nutrients.
+                    Fruit, plants and vitamins for your daily energy.</p>
+            </div>
+            
+            <div class="main-2-smoothies" role="img" aria-label="Boost protein tubs"></div>
+            <ul class="benefit-list" aria-label="Range benefits">
+                <li><i class="fa-solid fa-seedling" aria-hidden="true"></i> Fruit and plant extracts</li>
+                <li><i class="fa-solid fa-droplet" aria-hidden="true"></i> Hydration and nutrients</li>
+                <li><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Ready in minutes</li>
+            </ul>
+        </div>
+
+      
+        <section class="flavors reveal" id="sabores" aria-labelledby="flavors-title">
+            <p class="eyebrow eyebrow-dark">Three flavors, one natural base</p>
+            <h2 class="section-heading blue" id="flavors-title">Pick your Boost bottle</h2>
+            <p class="section-intro">The same simple formula, three distinct profiles.
+                Find the one that fits your day.</p>
+            <figure class="flavor-photo">
+                <img src="assets/img/platano.jpg" alt="Boost natural banana" loading="lazy">
+                <figcaption><span>Banana:</span> natural energy to keep going</figcaption>
+            </figure>
+            <div class="flavor-grid">
+                <article class="flavor-card">
+                    <img src="assets/img/berries.png" alt="Fresh mixed berries for the Berry flavor" loading="lazy">
+                    <h3>Berry</h3>
+                    <p>Cool and light. Made to help you recover after training.</p>
+                    <span>Recovery</span>
+                </article>
+                <article class="flavor-card">
+                    <img src="assets/img/cherry.png" alt="Fresh red berries for the Natural cherry flavor" loading="lazy">
+                    <h3>Natural cherry</h3>
+                    <p>Fruity and complete. A simple boost for your immune system.</p>
+                    <span>Immunity</span>
+                </article>
+                <article class="flavor-card">
+                    <img src="assets/img/mango.png" alt="Yellow fruit for the Solar mango flavor" loading="lazy">
+                    <h3>Solar mango</h3>
+                    <p>Sweet and smooth. Ready-to-go energy wherever you are.</p>
+                    <span>Energy</span>
+                </article>
+            </div>
+        </section>
+    </main>
+
+     
+    <section class="section-1" id="comprar">
+        <p class="eyebrow eyebrow-dark">Boost selection</p>
+        <h1 class="section-name blue">Powerful Protein Boost on sale</h1>
+        <p class="section-intro">Three formulas for different moments: choose the one
+            that fits your training and adjust the quantity before ordering.</p>
+        
+
+       
+        <p class="cards-divider"><span>Choose a boost · Get Healthy</span></p>
+        <br />
+        <div class="cards cards-alt">
+            <article class="pcard pcard-teal">
+                <div class="pcard-media">
+                    <div class="pcard-top">
+                        <span class="pcard-logo" aria-hidden="true"></span>
+                        <div class="pcard-icons" aria-hidden="true">
+                            <i class="fa fa-venus-mars"></i>
+                            <i class="fa fa-heartbeat"></i>
+                            <i class="fa fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <img src="assets/img/bottle-blue.png" alt="Blue tub of Whey Power Boost" class="pcard-bottle">
+                    <ul class="pcard-tags" aria-label="Whey Power Boost features">
+                        <li>Whey protein</li>
+                        <li>Recovery</li>
+                    </ul>
+                </div>
+                <div class="pcard-body">
+                    <h3 class="pcard-name">Whey Power Boost</h3>
+                    <p class="pcard-weight">300g · 12 servings</p>
+                    <p class="pcard-desc">Naturally sourced protein to help you recover after training.</p>
+                    <div class="pcard-buy">
+                        <p class="pcard-price"><small>€</small>25.50</p>
+                        <div class="qty">
+                            <label class="sr-only" for="units-new-1">Units of Whey Power Boost</label>
+                            <button class="qty__btn" type="button" data-qty-step="-1" aria-label="Decrease units of Whey Power Boost">−</button>
+                            <input class="qty__input" id="units-new-1" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+                            <button class="qty__btn" type="button" data-qty-step="1" aria-label="Increase units of Whey Power Boost">+</button>
+                        </div>
+                    </div>
+                    <a class="pcard-cta" href="#contacto" aria-label="Request Whey Power Boost">
+                        <span>Buy now!</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+            <article class="pcard pcard-berry">
+                <div class="pcard-media">
+                    <div class="pcard-top">
+                        <span class="pcard-logo" aria-hidden="true"></span>
+                        <div class="pcard-icons" aria-hidden="true">
+                            <i class="fa fa-venus-mars"></i>
+                            <i class="fa fa-heartbeat"></i>
+                            <i class="fa fa-exclamation-triangle"></i>
+                            <i class="fa fa-tree"></i>
+                        </div>
+                    </div>
+                    <img src="assets/img/bottle-red.png" alt="Red tub of Gold Standard" class="pcard-bottle">
+                    <ul class="pcard-tags" aria-label="Gold Standard features">
+                        <li>Premium protein</li>
+                        <li>Immunity</li>
+                    </ul>
+                </div>
+                <div class="pcard-body">
+                    <h3 class="pcard-name">Gold Standard</h3>
+                    <p class="pcard-weight">225g · 9 servings</p>
+                    <p class="pcard-desc">Formula with vitamins and plants to support your immune system.</p>
+                    <div class="pcard-buy">
+                        <p class="pcard-price"><small>€</small>35.00</p>
+                        <div class="qty">
+                            <label class="sr-only" for="units-new-2">Units of Gold Standard</label>
+                            <button class="qty__btn" type="button" data-qty-step="-1" aria-label="Decrease units of Gold Standard">−</button>
+                            <input class="qty__input" id="units-new-2" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+                            <button class="qty__btn" type="button" data-qty-step="1" aria-label="Increase units of Gold Standard">+</button>
+                        </div>
+                    </div>
+                    <a class="pcard-cta" href="#contacto" aria-label="Request Gold Standard">
+                        <span>Buy now!</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+            <article class="pcard pcard-mango">
+                <div class="pcard-media">
+                    <div class="pcard-top">
+                        <span class="pcard-logo" aria-hidden="true"></span>
+                        <div class="pcard-icons" aria-hidden="true">
+                            <i class="fa fa-venus-mars"></i>
+                            <i class="fa fa-heartbeat"></i>
+                            <i class="fa fa-exclamation-triangle"></i>
+                            <i class="fa fa-tree"></i>
+                        </div>
+                    </div>
+                    <img src="assets/img/bottle-yellow.png" alt="Yellow tub of Whey Gold" class="pcard-bottle">
+                    <ul class="pcard-tags" aria-label="Whey Gold features">
+                        <li>Whey gold</li>
+                        <li>Energy</li>
+                    </ul>
+                </div>
+                <div class="pcard-body">
+                    <h3 class="pcard-name">Whey Gold</h3>
+                    <p class="pcard-weight">250g · 10 servings</p>
+                    <p class="pcard-desc">Smooth natural blend for everyday energy.</p>
+                    <div class="pcard-buy">
+                        <p class="pcard-price"><small>€</small>28.50</p>
+                        <div class="qty">
+                            <label class="sr-only" for="units-new-3">Units of Whey Gold</label>
+                            <button class="qty__btn" type="button" data-qty-step="-1" aria-label="Decrease units of Whey Gold">−</button>
+                            <input class="qty__input" id="units-new-3" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+                            <button class="qty__btn" type="button" data-qty-step="1" aria-label="Increase units of Whey Gold">+</button>
+                        </div>
+                    </div>
+                    <a class="pcard-cta" href="#contacto" aria-label="Request Whey Gold">
+                        <span>Buy now!</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+     
+    <section class="photo-separator" aria-label="Boost Vitamins slogan">
+        <div class="separator-copy">
+            <p class="separator-kicker">Boost Vitamins</p>
+            <h2 class="separator-lema"><span>Because</span> been sick <em>sucks</em></h2>
+            <p class="separator-sub">Fruit, energy and simple habits to get back to your best day.</p>
+        </div>
+    </section>
+
+    
+    <section class="section-2 reveal" id="nosotros">
+        <p class="eyebrow eyebrow-dark">Boost philosophy</p>
+        <h2 class="section-heading blue">Natural inside, simple outside</h2>
+        <p class="section-intro">We choose fruit, plants and textures designed to make
+            looking after yourself tasty and consistent.</p>
+        <figure class="fruit-strip">
+            <figcaption><span>Lemon:</span> freshness that wakes you up</figcaption>
+        </figure>
+        <div class="values-grid">
+            <article class="value-card">
+                <div class="value-card__header">
+                    <span class="card-index">01</span>
+                    <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+                </div>
+              
+                <h3>Naturally sourced</h3>
+                <p>Fruit and plant extracts to support your energy without
+                    complicating your routine.</p>
+                <ul class="value-meta"><li>Fruit and plants</li><li>Ready in minutes</li></ul>
+            </article>
+            <article class="value-card">
+                 <div class="value-card__header">
+                    <span class="card-index">02</span>
+                    <i class="fa-solid fa-blender" aria-hidden="true"></i>
+                 </div>
+               
+                <h3>Ready in minutes</h3>
+                <p>Water or plant milk, one shake and you're set: practical
+                    nutrition wherever you are.</p>
+                <ul class="value-meta"><li>No blender needed</li><li>On the go</li></ul>
+            </article>
+            <article class="value-card">
+                 <div class="value-card__header">
+                    <span class="card-index">03</span>
+                    <i class="fa-solid fa-heartbeat" aria-hidden="true"></i>
+                 </div>
+               
+                <h3>Made for you</h3>
+                <p>Three distinct profiles for training, recovery or simply
+                    adding more life to your day.</p>
+                <ul class="value-meta"><li>Naturally sourced</li><li>Three flavors</li></ul>
+            </article>
+        </div>
+    </section>
+
+    
+    <section class="section-finale reveal" id="beneficios">
+        <div class="finale-copy">
+            <p class="eyebrow eyebrow-dark">Be·Healthy</p>
+            <h2 class="section-heading blue">Small habits, great days</h2>
+            <p class="section-intro">Every serving brings naturally sourced nutrients.
+                Pick your moment and enjoy.</p>
+            <ul class="chart-legend">
+                <li><span class="dot dot-blue" aria-hidden="true"></span> Energy · 35%</li>
+                <li><span class="dot dot-green" aria-hidden="true"></span> Immunity · 35%</li>
+                <li><span class="dot dot-orange" aria-hidden="true"></span> Recovery · 30%</li>
+            </ul>
+            <p class="product-note">All Boost products are made with naturally sourced
+                ingredients: fruit, plants, protein and vitamins.</p>
+            <ul class="benefit-facts">
+                <li><strong>Fruit</strong><span>Natural flavor and nutrients.</span></li>
+                <li><strong>Plants</strong><span>Plant extracts in every formula.</span></li>
+                <li><strong>Protein</strong><span>Helps maintain muscle mass.</span></li>
+                <li><strong>Vitamins</strong><span>Support your immune system and energy.</span></li>
+            </ul>
+        </div>
+        <div class="chart-wrap">
+            <div class="benefit-photo" role="img" aria-label="Boost healthy smoothie with natural fruit"></div>
+            <div class="chart" role="img" aria-label="Breakdown: energy 35%, immunity 35%, recovery 30%">
+                <span class="chart-value chart-value--energy" aria-hidden="true">35%</span>
+                <span class="chart-value chart-value--immunity" aria-hidden="true">35%</span>
+                <span class="chart-value chart-value--recovery" aria-hidden="true">30%</span>
+                <span class="chart-center">Boost<br><small>daily</small></span>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="seccion seccion-rutina reveal" id="rutina">
+        <p class="eyebrow eyebrow-dark">Boost routine</p>
+        <h2 class="section-heading blue">Three steps, zero fuss</h2>
+        <div class="steps">
+            <article class="step">
+                <span class="step-number">1</span>
+                <i class="fa-solid fa-shopping-basket" aria-hidden="true"></i>
+                <h3>Choose</h3>
+                <p>Pick your formula and adjust the quantity in the shop.</p>
+                <span class="step-meta">Three formats available</span>
+            </article>
+            <article class="step">
+                <span class="step-number">2</span>
+                <i class="fa-solid fa-blender" aria-hidden="true"></i>
+                <h3>Mix</h3>
+                <p>Add water or plant milk, shake and enjoy in minutes.</p>
+                <span class="step-meta">Ready in 1 minute</span>
+            </article>
+            <article class="step">
+                <span class="step-number">3</span>
+                <i class="fa-solid fa-smile" aria-hidden="true"></i>
+                <h3>Enjoy</h3>
+                <p>Take your daily boost anywhere.</p>
+                <span class="step-meta">At home, the gym or on the go</span>
+            </article>
+        </div>
+    </section>
+
+    
+    <section class="seccion seccion-faq reveal" id="faq">
+        <p class="eyebrow eyebrow-dark">Frequently asked questions</p>
+        <h2 class="section-heading blue">Everything you want to know before you start</h2>
+        <div class="faq-grid">
+            <div class="faq-list">
+                <details>
+                    <summary>How do you prepare a Boost?<span class="faq-icon" aria-hidden="true"></span></summary>
+                    <p class="faq-answer">Easy: add one scoop to water or plant milk,
+                        shake for a few seconds and enjoy. You can also blend it
+                        into your smoothies.</p>
+                </details>
+                <details>
+                    <summary>When is the best time to take it?<span class="faq-icon" aria-hidden="true"></span></summary>
+                    <p class="faq-answer">Each formula fits a different moment: before
+                        or after training, mid-morning or as part of breakfast.
+                        Pick the one that suits your rhythm.</p>
+                </details>
+                <details>
+                    <summary>Can I combine it with my usual routine?<span class="faq-icon" aria-hidden="true"></span></summary>
+                    <p class="faq-answer">Yes. Boost is designed to complement a balanced
+                        diet and an active routine. If you have specific needs,
+                        check with a professional.</p>
+                </details>
+                <details>
+                    <summary>How should I store it once opened?<span class="faq-icon" aria-hidden="true"></span></summary>
+                    <p class="faq-answer">Keep it in a cool, dry place with the tub tightly
+                        closed. If you've already mixed it, keep it in the fridge
+                        and drink it the same day.</p>
+                </details>
+            </div>
+
+            <aside class="faq-visual" aria-label="Boost natural ingredients">
+                <div class="faq-photo" role="img" aria-label="Boost natural fruit"></div>
+                <p class="faq-visual-title">Natural and straightforward</p>
+                <ul class="fruit-notes">
+                    <li><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Real fruit in every formula.</li>
+                    <li><i class="fa-solid fa-leaf" aria-hidden="true"></i> Plant-based base.</li>
+                    <li><i class="fa-solid fa-blender" aria-hidden="true"></i> Just add water and shake.</li>
+                </ul>
+                <p class="faq-visual-foot">No odd steps: fruit, energy and an easy habit to keep.</p>
+            </aside>
+        </div>
+    </section>
+
+     
+    <section class="seccion seccion-contacto reveal" id="contacto">
+        <p class="eyebrow">Your next habit</p>
+        <h2 class="section-heading">Ready to bring your routine to life?</h2>
+        <p class="lead">Drop us a line and we'll help you choose.
+            You can also browse the range and adjust quantities in the shop.</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Let's talk</h3>
+                <ul>
+                    <li><i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span><strong>Email</strong><a href="mailto:hello@boostvitamins.com">hello@boostvitamins.com</a></span></li>
+                    <li><i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span><strong>Phone</strong><a href="tel:+34900123456">+34 900 123 456</a></span></li>
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <span><strong>Where we are</strong>Madrid, Spain · shipping across mainland Spain</span></li>
+                    <li><i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        <span><strong>Hours</strong>Monday to Friday · 9:00–18:00</span></li>
+                </ul>
+                <a class="btn btn-ghost" href="#comprar">View the range <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            
+            <form class="contact-form" action="mailto:hello@boostvitamins.com" method="post" enctype="text/plain">
+                <label>
+                    Your name
+                    <input type="text" name="name" placeholder="What's your name?" required>
+                </label>
+                <label>
+                    Your email
+                    <input type="email" name="email" placeholder="name@example.com" required>
+                </label>
+                <label>
+                    What are you interested in?
+                    <select name="interest" required>
+                        <option value="">Choose an option</option>
+                        <option value="product">Choosing my Boost</option>
+                        <option value="order">Placing an order</option>
+                        <option value="questions">Getting answers</option>
+                    </select>
+                </label>
+                <label>
+                    Tell us
+                    <textarea name="message" placeholder="Tell us what you need..." required></textarea>
+                </label>
+                <button class="btn btn-primary" type="submit">Send message
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                <p class="contact-note">We reply within one business day.</p>
+            </form>
+        </div>
+    </section>
+
+    
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img class="footer-logo" src="assets/img/boostLogo.png" alt="Boost Vitamins">
+                <p>Smoothies, proteins and vitamins to live your day with more energy.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#inicio">Home</a></li>
+                    <li><a href="#nosotros">Our philosophy</a></li>
+                    <li><a href="#beneficios">Be·Healthy</a></li>
+                    <li><a href="#comprar">Shop</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Your Boost</h3>
+                <ul>
+                    <li><a href="#rutina">How to prepare it</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#comprar">Choose your formula</a></li>
+                    <li><a href="#contacto">Let's talk</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Boost Vitamins · Wellbeing in every serving.</p>
+            <a href="#inicio">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <!-- JavaScript is split by feature: the menu and the bottle description. -->
+    <script src="assets/js/collapse.js"></script>
+    <script src="assets/js/bottle-tip.js"></script>
+    <script src="assets/js/qty.js"></script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>
