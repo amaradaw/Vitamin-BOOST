@@ -1,77 +1,76 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&display=swap');
-/*------------------------------------------
+
+/*------------------------------
     TOKENS
---------------------------------------------*/
+--------------------------------*/
+
 :root {
     --orange-gradient: #ff720d;
     --orange-dark: #8a2e00;
     --yellow-gradient: #fac70f;
     --color-blue: #76bdde;
-    --radius : 10px;
-    
-    /*---- Degradados de los cards de sabores ----*/
-    --flavor-berry: linear-gradient(145deg, #a3144d 0% , #5e081e 100%);
-    --flavor-cherry:linear-gradient(145deg, #d80e1b 0% , #79130c 100%);
-    --flavor-mango:linear-gradient(145deg, #ff8d0a 0% , #e6a100 100%);
+    --radius: 10px;
 
+    /*------ Degradados de los cards de sabores ------*/
+    --flavor-berry: linear-gradient(145deg, #a3144d 0%, #5e081e 100% );
+    --flavor-cherry: linear-gradient(145deg, #d80e1b 0%, #79130c 100% );
+    --flavor-mango: linear-gradient(145deg, #ff8d0a 0%, #e6a100 100% );
 }
 
-/*------------------------------------------
-    reset
---------------------------------------------*/
+/*----------------------------
+    RESET
+------------------------------*/
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html{
-    scroll-behavior: smooth;
-    scroll-padding-top: 7rem; /* deja hueco al principio de cada seccion */
-
+html {
+    scroll-behavior: smooth; /* scroll suave */
+    scroll-padding-top: 7rem; /* deja un hueco al principio de cada sección para que el header no tape el nombre de sección cuando se mueva  */
 }
 
-body{
+body {
     font-family: "Manrope", sans-serif;
     color: black;
     background-color: white;
     line-height: 1.55;
-    /* Evitar que la pagina se desplace por debajo cuando el menu hamburguesa esta desplegado */
-
-    &.menu-open{
+    /* Evitar que la página se desplace por debajo cuando el menú hamburguesa está desplegado */
+    &.menu-open {
         overflow: hidden;
     }
 }
 
-/*------------------------------------------
-    regular styles
---------------------------------------------*/
+/*--------------------------------
+    REGULAR STYLES
+----------------------------------*/
 
-h1, h2{
+h1, h2 {
     font-family: "Fraunces", sans-serif;
     letter-spacing: .12rem;
-    line-height: 1.1;
+    line-height: 1.1; 
 }
 
-h1{
+h1 {
     font-size: clamp(2rem, 1rem + 3.333vw, 5rem);
     text-align: center;
 }
 
-h2{
+h2 {
     font-size: clamp(1.8rem, 1.4rem + 1.333vw, 3rem);
 }
 
 .eyebrow {
 
-    --border-color: rgba(255, 255, 255, .15);
-    --backcolor: rgba(255, 255, 255, .4);
+    --border-color: rgba(255,255,255, .15);
+    --backcolor: rgba(255,255,255, .4);
 
-    /* centramos verticalmente el punto con el texto */
+    /* centramos verticalmente el punto del pseudoelemento con el texto del eyebrow */
     display: flex;
-    align-items: center;
-    gap: .5rem;
+    align-items:center;
+    gap: .50rem;
     width: fit-content;
     max-width: 100%;
     padding: .4rem .8rem;
@@ -82,33 +81,90 @@ h2{
     text-transform: uppercase;
     font-size: .62rem;
     letter-spacing: .12rem;
-    font-weight: 600;
+    font-weight: 800;
+
     &::before {
         content: "";
         width: 5px;
         height: 5px;
-        flex: 0 0 auto; /*al ser un item fexible hay que obligar a que no se encoja */
+        flex: 0 0 auto; /* al ser un item flexible hay que obligarlo a que no se encoja nunca */
         border-radius: 50%;
         background: currentColor;
     }
-
 }
 
-.eyebrow-dark{
-    --border-color: rgba(255, 115, 15, .9);
-    --backcolor: rgba(255, 155, 15, .3);
+.eyebrow-dark {
+
+    --border-color: rgba(255,115,15, .9);
+    --backcolor: rgba(255,115,15, .3);
+
     color: var(--orange-gradient);
 }
 
 p {
-    width: 46ch;
+    max-width: 50ch;
     text-wrap: pretty;
 }
 
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-/*------------------------------------------
-    barra de progreso
---------------------------------------------*/
+    gap: .8rem;
+    padding: .9rem 1.5rem;
+    border-radius: 999px;
+
+    text-decoration: none;
+    font-weight: 800;
+    font-size: .9rem;
+
+    transition: transform .3s ease, box-shadow .3s ease, background-position .3s ease-in-out;
+
+}
+
+/* Los gradientes no se pueden animar, el truco está en hacer el 
+background un 150% o 200% más grande y moverlos con background-position */
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(300deg, var(--orange-gradient), var(--yellow-gradient) );
+    background-size: 150%;
+    box-shadow: 0 10px 20px rgba(0,0,0, .2);
+
+    &:hover {
+        background-position: right center;
+        transform: translateY(-3px);
+        box-shadow: 0 14px 26px  rgba(0,0,0, .3);
+    }
+}
+
+.btn-ghost {
+    color: white;
+    border: 1px solid white;
+    background: rgba(255,255,255,.1);
+
+    &:hover {
+        background: rgba(255,255,255,.3); 
+         transform: translateY(-3px);
+    }
+}
+
+.blue {
+    color: var(--color-blue);
+}
+
+.section-intro {
+        margin-inline: auto;
+        margin-bottom: 1rem;
+        font-size: .9rem;
+        margin-top: 1rem;
+        font-weight: 600;
+    }
+
+/*-------------------------------
+    BARRA DE PROGRESO
+---------------------------------*/
 
 #progress {
     position: sticky;
@@ -121,18 +177,18 @@ p {
     animation-timeline: scroll();
 }
 
-@keyframes progress-bar{
-    from{width: 0%}
-    to{width: 100%}
+@keyframes progress-bar {
+    from { width: 0%; }
+    to { width: 100%; }
 }
 
-/*------------------------------------------
-    header
---------------------------------------------*/
+/*-------------------------------
+    HEADER
+---------------------------------*/
 
 header {
     position: sticky;
-    background-color: rgba(255 , 255 , 255 , .4);
+    background-color: rgba(255,255,255, .4);
     box-shadow: 0 12px 30px rgba(0,0,0, .2);
     top: 0;
     left: 0;
@@ -141,27 +197,28 @@ header {
     z-index: 999;
     backdrop-filter: blur(12px) saturate(130%);
     animation: stickyNav linear forwards;
-    animation-timeline: view(); /* usa un trozo*/
-    animation-range-start: 100vh; /*donde empeiza el trozo*/
-    animation-range-end: 200vh; /*donde acaba el trozo*/
+    animation-timeline: view(); /* usa como línea de tiempo el "trozo" de página que estoy viendo */
+    animation-range-start: 100vh;  /* en qué punto empieza ese "trozo" */
+    animation-range-end: 200vh;  /* en qué punto termina ese "trozo" */
+
 }
 
 @keyframes stickyNav {
     to {
         top: 1rem;
         width: 95%;
-        border-top-left-radius: var(--radius); /*redondea las esquinas*/
-         border-top-right-radius: var(--radius); /*redondea las esquinas*/
-        left : 2.5%;
+        border-top-left-radius: var(--radius);
+        border-top-right-radius: var(--radius);
+        left: 2.5%;
         backdrop-filter: blur(18px) saturate(150%);
-        background-color: rgba(240 , 240 , 240 , .7);
+        background-color: rgba(240,240,240,.7);
     }
 }
 
 nav {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items:center;
     padding: 1rem;
 }
 
@@ -169,16 +226,16 @@ nav {
     flex: 4;
     background-image: url(../img/boostLogo.png);
     background-size: contain;
-    background-repeat: no-repeat;
     background-position: left center;
+    background-repeat: no-repeat;
     height: 40px;
-    filter: drop-shadow(1px , 1px , 2px rgba(0 , 0 , 0 , .2));
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,.2))
 }
 
 .main-nav {
-    flex : 6;
+    flex: 6;
     display: flex;
-    justify-content: flex-end; /* se pone a la derecha*/
+    justify-content: flex-end;
     align-items: center;
     padding-right: 2rem;
 }
@@ -187,22 +244,22 @@ nav {
     position: relative;
     display: grid;
     place-items: center;
-    flex: 0 0 auto; /*para la cesta*/
+    flex: 0 0 auto;
     width: 2.5rem;
     height: 2.5rem;
-    background: rgba(255,255,255 , .5);
+    background: rgba(255,255,255, .5);
     border-radius: 50%;
-    border: 1px solid rgba(255 , 115 , 15 , .3);
+    border: 1px solid rgba(255,115,15, .3);
     color: var(--orange-gradient);
     font-size: 1.1rem;
-    cursor: pointer;
+    cursor:pointer;
     margin-right: 2rem;
-    transition: transform .3s ease, background .3s ease-in-out;
+    transition: transform .2s ease, background .3s ease-in-out;
 
     &:hover,
     &:focus-visible {
         background: white;
-        transform: translateY(-2px);
+        transform: translateY(-3px);
     }
 
     & .cart-count {
@@ -211,42 +268,642 @@ nav {
         height: 1.15rem;
         background: var(--orange-gradient);
         border-radius: 50%;
-        top : -.3rem;
-        right : -0.3rem;
+        top: -.3rem;
+        right: -0.3rem;
         color: white;
         font-size: .75rem;
         display: flex;
         justify-content: center;
         align-items: center;
-    }
-
+    }  
 }
 
 .collapse {
-
+    display: none;
 }
 
 .menu-on {
-    width: max(600px , 50%);
+    width: max(600px, 50%);
 
     .menu-on-nav {
         display: flex;
         justify-content: space-between;
+        gap: .5rem;
         align-items: center;
         list-style: none;
 
         & li {
+
             color: white;
             animation: from-white-to-black linear forwards;
-            animation-timeline: view();
-            animation-range-start: 100vh;
-            animation-range-end: 200vh;
+            animation-timeline: view(); /* usa como línea de tiempo el "trozo" de página que estoy viendo */
+            animation-range-start: 100vh;  /* en qué punto empieza ese "trozo" */
+            animation-range-end: 200vh;  /* en qué punto termina ese "trozo" */
+
+
 
             & a {
                 text-decoration: none;
                 text-transform: uppercase;
+                font-weight: 900;
+                color: inherit; /* tiene que heredar el color de sus elementos padre que son los que intervienen en la animación del scroll */
+                position: relative;
+                overflow: hidden;
+                padding: .5rem .8rem;
+
+                background: rgba(255,255,255, .2);
+                translate: 0 0px;
+                opacity: 0;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                font-size: .9rem;
+                letter-spacing: .08rem;
+
+                border-radius: 0 0 10px 10px;
+                animation: nav-drop .4s ease-in forwards;
+                transition: color .4s ease;
+
+            }
+
+            &:nth-child(1) a { animation-delay: .10s; }
+            &:nth-child(2) a { animation-delay: .20s; }
+            &:nth-child(3) a { animation-delay: .30s; }
+            &:nth-child(4) a { animation-delay: .40s; }
+            &:nth-child(5) a { animation-delay: .50s; }
+
+        }
+    }
+}
+
+@keyframes from-white-to-black {
+    to {
+        color: black;
+    }
+}
+
+@keyframes nav-drop {
+    from {
+        opacity: 0;
+        translate: 0 -10px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.cart-panel {
+    display: none;
+}
+
+/*-----------------------------------------
+    HERO
+------------------------------------------*/
+
+main {
+    width: 100%;
+    min-height: 200vh; /* El fondo naranja ocupa dos pantallazos */
+    background: linear-gradient(300deg, var(--orange-gradient), var(--yellow-gradient) );
+    margin-top: -10vh;
+
+    .main-1 {
+        width: 100%;
+        display: grid; 
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        overflow: hidden;
+        padding: clamp(5rem, 10vh, 8rem) clamp(1.5rem, 6vw, 6rem) clamp(2rem, 4vh, 4rem);
+        position: relative;
+
+        .legend {
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            gap: clamp(.8rem, 1.5vw, 1.2rem);
+            
+            & svg {
+
+                display: block;
+                width: auto;
+                max-width: 100%;
+                height: clamp(250px, 35vh, 400px);
+
+            }
+
+            & svg text {
+
+                /* Efecto texto que se dibuja a mano */
+                /* Fill a transparent -> las letras sólo tienen contorno (stroke) */
+                /* stroke-dasharray -> convierte el contorno en trazos de x longitud */
+                /* stroke-dashoffset -> desplaza el trazo x unidades para que al principo solo se vea un huevo */
+                /* Debemos empezar con una animación con el stroke-dashoffset en 0 para que vaya creciendo */
+                /* Las unidades de longitud dependen del tamaño del texto y de su tipografía */
+
+                fill: transparent;
+                stroke: white;
+                stroke-width: 2.5;
+                stroke-linejoin: round;
+
+                stroke-dasharray: 500;
+                stroke-dashoffset: 500;
+                paint-order: stroke fill; /* primero se pinta el contorno y después el relleno */
+
+                font-family: Fraunces, sans-serif;
+                font-size: 140px;
+                font-weight: 900;
+                letter-spacing: 0;
+
+                animation: anime-text 3s ease-in-out 1 forwards;
+
+            }
+
+
+
+            .hero-copy {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(.6rem, 1.1vw, .9rem);
+
+                & > * {
+                    animation: rise-up .8s ease both;
+                }
+
+                & > :nth-child(1) { animation-delay: .10s; }
+                & > :nth-child(2) { animation-delay: .20s; }
+                & > :nth-child(3) { animation-delay: .30s; }
+                & > :nth-child(4) { animation-delay: .40s; }
+                & > :nth-child(5) { animation-delay: .50s; }
+
+
+                .hero-title {
+                    max-width: 45ch;
+                    color: var(--orange-dark);
+                    font-size: clamp(2.2rem, 1.467rem + 2.444vw, 4.4rem);
+                }
+
+                .lead {
+                    color: white;
+                    font-weight: 600;
+                    font-size: clamp(1rem, 0.933rem + 0.222vw, 1.2rem);
+
+                }
+
+                .hero-actions {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: .8rem;
+                }
+
+                .hero-facts {
+                    color: white;
+                    list-style-type: none;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: .8rem;
+                    font-size: .9rem;
+                    font-weight: 800;
+
+                    & li {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: .4rem;
+                    }
+                }
             }
 
         }
+
+    }
+}
+
+
+@keyframes rise-up  {
+    from {
+        opacity: 0;
+        translate: 0 1.5rem;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes anime-text {
+    0% {
+        stroke-dashoffset: 500;
+    }
+    50% {
+        fill: transparent;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        fill: white;
+    }
+}
+
+
+/*-----------------------------------------
+    THE BOTTLE 
+------------------------------------------*/
+
+.bottle-stage {
+    position: relative; /* para poder colocar luego el bottle-tip */
+    width: 100%;
+   
+    height: clamp( 360px , 60vh, 600px);
+
+    display: grid;
+    place-items:center;
+    align-self: center;
+
+    opacity: 0;
+    animation: fade-in 1s ease-in forwards;
+
+    .bottle-float {
+        display: grid;
+        place-items:center;
+        align-self: center;
+
+       
+        width:  100%;
+        height:  100%;
+
+        animation: float 5s ease-in-out infinite;
+
+        .bottle {
+            width: 100%;
+            height: 100%;
+            background-image: url(../img/bottle.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center center;
+
+            transform: rotate(-8deg);
+            filter: drop-shadow(8px 12px 12px rgba(0,0,0,.4) );
+            cursor: pointer; 
+            transition: transform .2s ease;
+        }
+    }
+
+     
+}
+
+.bottle-stage:hover .bottle-float, .bottle-stage:focus-visible .bottle-float {
+    animation-play-state: paused;
+}
+
+.bottle-stage:hover .bottle, .bottle-stage:focus-visible .bottle {
+    transform: rotate(0deg) scale(1.05);
+}
+
+
+
+.bottle-tip {
+    display:none;
+}
+ 
+@keyframes fade-in {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+
+@keyframes float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+
+/*-----------------------------------------
+    MAIN-2
+------------------------------------------*/
+
+.main-2 {
+    padding: clamp(3rem, 8vw, 8rem) clamp(2rem, 8vw, 8rem);
+
+    .main-2-txt {
+        width: min(100%, 900px);
+        margin: 0 auto;
+     
+        .eyebrow {
+            margin-inline: auto;
+        }
+        
+        & h2 {
+            margin-top: 1rem;
+            color: white;
+        }
+
+        & .lead {
+            margin: 1rem auto;
+            font-size: clamp(1rem, 0.933rem + 0.222vw, 1.2rem);
+            font-weight: 800;
+            color: white;
+        }
+
+        
+    }
+
+    .main-2-smoothies {
+           
+            width: min(100%, 700px);
+            height: clamp(200px, 33vw, 340px);
+            background-image: url(../img/bottles.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center center;
+            margin: 2rem auto;
+
+    }
+
+    .benefit-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        list-style-type: none;
+        gap: 1rem;
+
+        & li {
+            color: white;
+            display: inline-flex;
+            gap: .5rem;
+            align-items:center;
+            border-radius: 999px;
+            padding: .5rem 1rem;
+            background:   rgba(255,255,255,.2);
+        }
+    }
+
+    .txt-center {
+        text-align:center;
+    }
+    
+}  
+
+
+/*---------------------------Flavors--------------------------*/
+
+.flavors {
+    padding: clamp(3rem , 6vw , 6rem) clamp(1rem , 4vw , 6rem);
+    background: white;
+    border-top-left-radius: calc(var(--radius) * 4);
+    border-top-right-radius: calc(var(--radius) * 4);
+    text-align:center;
+
+    .eyebrow {
+        margin-inline: auto;
+        margin-bottom: 1rem;
+    }
+
+
+
+    h2 {
+        font-size: clamp();
+    }
+
+    .flavor-photo {
+        position: relative;
+        width: min(100%, 1100px);
+        height: clamp(150px, 20vw, 250px);
+
+        padding: 2rem auto 0;
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-inline: auto;
+
+        & img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        figcaption {
+            position: absolute;
+            right: auto;
+            bottom: 1rem;
+            left: 1rem;
+            color: white;
+            font-size: clamp(1.6rem , 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.1;
+            font-family: Fraunces, sans-serif;
+            max-width: 15ch;
+            text-shadow: 0 2px 6px rgba(0,0,0,.5);
+
+            & span {
+                color : var(--yellow-gradient)
+            }
+        }
+        
+    }
+
+    .flavor-grid {
+        display: grid;
+        grid-template-columns: repeat(3 , minmax(0 , 1fr));
+        gap : 1rem;
+        margin-top: 2rem;
+        width: min(100%, 1100px);
+        margin-inline: auto;
+
+        .flavor-card {
+
+            display: grid;
+            justify-items: center;
+            gap : .5rem;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            
+
+            box-shadow: 0 6px 12px rgba(0,0,0,.3);
+
+            &:nth-child(1) {
+                background: var(--flavor-berry);
+                color: white;
+            }
+
+            &:nth-child(2) {
+                background: var(--flavor-cherry);
+                color: white;
+            }
+
+            &:nth-child(3) {
+                background: var(--flavor-mango);
+                color: var(--orange-dark);
+
+                & span {
+                    background: rgba(255,255,255,0.2);
+                    border: 1px solid rgba(138,40,0 , .3);
+                }
+            }
+
+
+
+            img {
+                width: 100%;
+                height: 190px; /*importante para el transicion , el auto no se puede transicionar ni animar*/
+
+                object-fit: contain;
+                object-position: center center;
+                transition: transform .2s ease;
+
+            }
+
+            h3 {
+                font-size: 1rem;
+                font-weight: 800;
+
+            }
+
+            p {
+                font-size: .9rem;
+                font-weight: 600;
+
+            }
+
+            span {
+                font-size: .8rem;
+                display: inline-block;
+                font-weight: 800;
+                padding: .3rem .8rem;
+                background: rgba(0,0,0,0.2);
+                border-radius: 999px;
+                border: 1px solid rgba(255,255,255,255, .3);
+
+            }
+
+            &:hover img {
+                transform: translateY(-10px) scale(1.1);
+
+            }
+
+        }
+
+    }
+}
+
+/*------------------------------section 1-------------------------*/
+
+.section-1 {
+    padding: clamp(3rem , 6vw , 6rem) clamp(1rem , 4vw , 6rem);
+
+    .section-name {
+        margin: 2rem;
+    }
+
+    .cards-divider {
+        display: flex;
+        align-items: center;
+        gap : 1rem;
+        max-width: 1200px;
+        margin : 2rem auto;
+        text-transform: uppercase;
+        font-size: .8rem;
+        font-weight: 800;
+        letter-spacing: .22em;
+        color : rgba(0  , 0, 0, .5);
+
+        &:before ,
+        &:after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: rgba(0  , 0, 0, .5);
+            
+        }
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3 , minmax(0, 1fr));
+        gap: clamp(1rem, 2.5vw, 5rem);
+        max-width: 1200px;
+        margin-top: 2rem;
+
+        .pcard {
+            position: relative;
+            aspect-ratio: 3 / 5;
+            padding: 1rem;
+            border-radius: calc(var(--radius) * 2);
+            box-shadow: 0 6px 12px rgba(0,0,0,.3);
+
+            .pcard-media {
+                display: flex;
+                flex-direction: column;
+                gap : 1rem;
+
+                .pcard-top {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    .pcard-logo {
+                        width: 60px;
+                        height: 30px;
+                        background-image: url(../img/boostLogo.png);
+                        background-size: contain;
+                        background-repeat: no-repeat;
+                        background-position: center center;
+                        filter : drop-shadow(2px 2px 4px rgba(0,0,0,.4));
+                        
+                    }
+
+                    .pcard-icons {
+                        display: flex;
+                        gap : .5rem;
+                        
+
+                        i {
+                            padding: .5rem;
+                            background: rgba(255,255,255 , .21);
+                            border-radius: 50%;
+                            border : 1px solid rgba(255,255,255, .4);
+                            color : white;
+                            width: 35px;
+                            height: 35px;
+                            flex: 0 0 auto;
+
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                        }
+                        
+                    }
+
+                }
+            }
+
+        }
+
+        .pcard-teal {
+            background: linear-gradient(145deg , rgb(38,223,204)  , rgb(13,161,168));
+
+        }
+
+        .pcard-berry {
+             background: linear-gradient(145deg , rgb(243,93,163)  , rgb(127,8,54));
+
+        }
+
+        .pcard-mango {
+             background: linear-gradient(145deg , rgb(227,148,57)  , rgb(255,204,85));
+
+        }
+
+
+        
     }
 }
